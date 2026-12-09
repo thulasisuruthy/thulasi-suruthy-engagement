@@ -3,690 +3,716 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#241208">
-
 <title>Thulasi & Suruthy | Engagement</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
+:root {
+  --gold: #b58b45;
+  --darkgold: #765324;
+  --cream: #fffaf0;
+  --brown: #49321f;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    background: #1b0d07;
-    font-family: Georgia, serif;
-    color: #fff2d5;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
-.scene {
-    min-height: 100vh;
-    padding: 25px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at center, #79502e, #2d170c 70%, #100804);
+section {
+  min-height: 100vh;
+  padding: 90px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
 }
 
-/* Entrance */
-
-.entrance {
-    width: min(94vw, 470px);
-    height: min(760px, 82vh);
-    min-height: 550px;
-    position: relative;
-    perspective: 1400px;
-    margin-top: 35px;
-    border: 8px solid #a77a3d;
-    box-shadow: 0 0 40px #000;
-    background: #f7edda;
-    overflow: hidden;
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
 }
 
-/* Invitation card */
-
-.invitation {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(circle, #fffdf4, #ecdbb9);
-    color: #79501f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 22px;
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
 }
 
-.border {
-    position: absolute;
-    inset: 13px;
-    border: 4px double #b28a48;
-    pointer-events: none;
+.eyebrow {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--darkgold);
 }
 
-.card {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 350px;
+.gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
 }
 
-.ornament {
-    font-size: 30px;
-    color: #a77c3b;
-    margin: 10px;
+button, .button {
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 13px;
 }
 
-.small-title {
-    font-size: 10px;
-    letter-spacing: 3px;
-    line-height: 2;
-    color: #9a743e;
+.button.outline {
+  background: transparent;
+  color: var(--darkgold);
 }
 
-h1 {
-    font-size: clamp(32px, 8vw, 43px);
-    font-weight: normal;
-    line-height: 1.2;
-    margin: 15px 0;
+.music-control {
+  position: fixed;
+  z-index: 100;
+  right: 15px;
+  bottom: 18px;
+  border-radius: 30px;
+  padding: 11px 16px;
+  box-shadow: 0 4px 18px #0002;
 }
 
-.subtitle {
-    font-size: 12px;
-    letter-spacing: 4px;
+/* OPENING */
+
+#opening {
+  min-height: 100svh;
+  background:
+    linear-gradient(#160e08a8,#160e08a8),
+    url("floral-toran.png") center top / 100% auto no-repeat,
+    #24170e;
+  color: white;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.divider {
-    width: 70%;
-    height: 1px;
-    background: #b28a48;
-    margin: 15px auto;
+#opening h1 {
+  font-size: clamp(45px, 12vw, 78px);
+  margin: 20px 0;
 }
 
-.names {
-    font-size: 34px;
-    line-height: 1.25;
-    color: #85501e;
+#opening .script {
+  font-size: 27px;
 }
-
-.amp {
-    font-size: 20px;
-}
-
-.card p {
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.details {
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-/* Wooden doors */
 
 .door {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 50%;
-    z-index: 5;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        #301309 0px,
-        #63351c 15px,
-        #47200f 30px,
-        #754324 45px
-      );
-    border: 5px solid #b0803e;
-    box-shadow: inset 0 0 25px #100500;
-    transition: transform 3s cubic-bezier(.7,0,.2,1);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(90deg, #452713, #704421 12%, #3b2111 24%),
+    #57351d;
+  border: 7px double #bd9451;
+  box-shadow: inset 0 0 35px #170b05;
+  transition: transform 2.4s ease-in-out;
 }
 
 .door.left {
-    left: 0;
-    transform-origin: left;
+  left: 0;
+  transform-origin: left;
+  border-right: 3px solid #d3ae6b;
 }
 
 .door.right {
-    right: 0;
-    transform-origin: right;
-}
-
-.door::before {
-    content: "✥";
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 75px;
-    color: #dfb66d;
-    text-shadow: 0 0 12px #f5d18b;
+  right: 0;
+  transform-origin: right;
+  border-left: 3px solid #d3ae6b;
 }
 
 .door::after {
-    content: "❀";
-    position: absolute;
-    top: 12%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 35px;
-    color: #e8c47c;
+  content: "✥";
+  position: absolute;
+  top: 45%;
+  color: #e5c47c;
+  font-size: 48px;
 }
 
-.door.left::after {
-    content: "❀";
+.door.left::after { right: 18px; }
+.door.right::after { left: 18px; }
+
+#opening.opened .door.left {
+  transform: perspective(1000px) rotateY(-105deg);
 }
 
-.entrance.open .door.left {
-    transform: rotateY(-112deg);
+#opening.opened .door.right {
+  transform: perspective(1000px) rotateY(105deg);
 }
 
-.entrance.open .door.right {
-    transform: rotateY(112deg);
+#opening.opened .door {
+  pointer-events: none;
 }
 
-/* Realistic floral overlay */
-
-.floral-decoration {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-    z-index: 8;
-    pointer-events: none;
-    animation: floralAppear 1.5s ease;
+#openingContent {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 2;
+  padding: 25px;
 }
 
-@keyframes floralAppear {
-    from { opacity: 0; }
-    to { opacity: 1; }
+#opening.opened #openingContent {
+  opacity: 1;
 }
 
-/* Open invitation button */
-
-.open-button {
-    position: absolute;
-    z-index: 9;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 15px 25px;
-    border-radius: 30px;
-    border: 2px solid #f4d99b;
-    background: linear-gradient(135deg, #f2d18c, #a87532);
-    color: #321b0b;
-    font-size: 15px;
-    white-space: nowrap;
-    cursor: pointer;
-    animation: glow 2s infinite alternate;
+#enterButton {
+  z-index: 10;
+  margin-top: 30px;
 }
 
-@keyframes glow {
-    to { box-shadow: 0 0 25px #f3c36c; }
+/* WELCOME */
+
+#welcome {
+  background:
+    linear-gradient(#fffaf0e8,#fffaf0e8),
+    url("floral-toran.png") center / cover;
+  flex-direction: column;
 }
 
-/* Scratch reveal */
+#welcome h2 {
+  font-size: clamp(43px, 10vw, 70px);
+}
+
+#welcome .names {
+  font-size: clamp(55px, 13vw, 90px);
+  margin: 12px 0;
+}
+
+/* INVITATION */
+
+#invitation {
+  background:
+    radial-gradient(ellipse at center, #fffef9, #f3e5c9);
+}
+
+.card {
+  max-width: 520px;
+  width: 100%;
+  padding: 45px 24px;
+  border: 1px solid var(--gold);
+  outline: 5px double #d4b779;
+  outline-offset: -12px;
+  background: #fffdf7;
+  box-shadow: 0 15px 45px #78562b20;
+}
+
+.card h2 {
+  font-size: 44px;
+}
+
+.card .names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  margin: 15px 0;
+}
+
+.scratch-wrap {
+  position: relative;
+  height: 175px;
+  max-width: 340px;
+  margin: 25px auto 10px;
+  border: 1px solid var(--gold);
+  overflow: hidden;
+  background: #fff8e8;
+}
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.scratch-message h3 {
+  font-size: 35px;
+  color: var(--darkgold);
+}
+
+.scratch-message p {
+  font-size: 12px;
+  margin-top: 8px;
+}
 
 #scratchCanvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 7;
-    display: none;
-    touch-action: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
 }
 
-.scratch-hint {
-    position: absolute;
-    z-index: 9;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #855a27;
-    color: #fff1d0;
-    padding: 10px 15px;
-    border-radius: 25px;
-    font-size: 12px;
-    white-space: nowrap;
+/* DATE */
+
+#celebration {
+  background: linear-gradient(145deg,#f7ecd7,#fffaf0);
+  flex-direction: column;
 }
 
-/* Music and buttons */
-
-.controls {
-    margin: 22px;
-    text-align: center;
+#celebration h2 {
+  font-size: clamp(45px, 10vw, 70px);
 }
 
-button.action,
-.extra a {
-    background: linear-gradient(135deg, #f0d18e, #a87532);
-    border: 1px solid #f4dda8;
-    color: #301a0b;
-    padding: 13px 20px;
-    border-radius: 30px;
-    margin: 5px;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 14px;
+.event-date {
+  font-size: clamp(55px, 14vw, 90px);
+  color: var(--gold);
+  line-height: 1;
+  margin: 25px 0;
+}
+
+.event-time {
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+/* COUNTDOWN */
+
+#countdown {
+  background: #392719;
+  color: #fff4dc;
+  flex-direction: column;
+}
+
+#countdown h2 {
+  font-size: 50px;
+}
+
+.timer {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.timer div {
+  min-width: 70px;
+  padding: 18px 10px;
+  border: 1px solid #c6a66d;
+}
+
+.timer strong {
+  display: block;
+  font-size: 30px;
+  color: #e5c47c;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.timer span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* VENUE */
+
+#venue {
+  flex-direction: column;
+  background: #fffaf0;
+}
+
+#venue h2 {
+  font-size: 60px;
+}
+
+.venue-name {
+  font-size: 40px;
+  color: var(--gold);
+  margin: 18px 0;
+}
+
+.venue-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
 }
 
 /* RSVP */
 
-.extra {
-    display: none;
-    width: min(94vw, 470px);
-    background: #fff7e7;
-    color: #70451e;
-    border: 4px double #b28a48;
-    text-align: center;
-    padding: 28px 15px;
-    margin: 10px;
-    animation: fadeIn 1.5s;
+#rsvp {
+  background:
+    linear-gradient(#25180cbd,#25180cbd),
+    url("floral-toran.png") center / cover;
+  color: white;
+  flex-direction: column;
 }
 
-.extra h2 {
-    font-weight: normal;
+#rsvp h2 {
+  font-size: clamp(48px, 11vw, 75px);
 }
 
-.extra p {
-    line-height: 1.8;
-    font-size: 14px;
+#rsvp .script {
+  font-size: 48px;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+footer {
+  background: #21150c;
+  color: #d9bd86;
+  padding: 25px;
+  text-align: center;
+  font-size: 11px;
 }
 
-.countdown {
-    color: #f5dba7;
-    text-align: center;
-    margin: 15px;
-    font-size: 14px;
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
 }
 
-@media(max-width:480px) {
-    .entrance {
-        height: 690px;
-        min-height: 550px;
-    }
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .names {
-        font-size: 29px;
-    }
+@media (max-width: 480px) {
+  section {
+    padding: 75px 18px;
+  }
 
-    .card p {
-        font-size: 12px;
-    }
+  .card {
+    padding: 35px 18px;
+  }
+
+  .timer {
+    gap: 7px;
+  }
+
+  .timer div {
+    min-width: 65px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="scene">
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
-    <div class="entrance" id="entrance">
+<button class="music-control" id="musicButton">♫ Play Music</button>
 
-        <!-- Invitation -->
+<!-- SECTION 1: OPENING -->
 
-        <div class="invitation">
+<section id="opening">
 
-            <div class="border"></div>
+  <div class="door left"></div>
+  <div class="door right"></div>
 
-            <div class="card">
+  <div id="openingContent">
+    <p class="eyebrow">A beautiful beginning</p>
+    <h1>Thulasi & Suruthy</h1>
+    <p class="script">Together with our families</p>
+    <p style="margin-top:20px">We invite you to celebrate our engagement</p>
+    <a href="#welcome" class="button" style="margin-top:30px">
+      Discover Our Invitation ↓
+    </a>
+  </div>
 
-                <div class="ornament">❀ ✧ ❀</div>
+  <button id="enterButton">Open Our Invitation ✨</button>
 
-                <div class="small-title">
-                    WITH THE BLESSINGS OF OUR FAMILIES
-                </div>
+</section>
 
-                <h1>A Promise<br>of Forever</h1>
+<!-- SECTION 2: WELCOME -->
 
-                <div class="subtitle">
-                    ENGAGEMENT CEREMONY
-                </div>
+<section id="welcome">
+  <div class="reveal">
+    <p class="eyebrow">With love and blessings</p>
+    <div class="gold-line"></div>
+    <h2 class="script">A new chapter begins</h2>
+    <div class="names">Thulasi</div>
+    <h2>&</h2>
+    <div class="names">Suruthy</div>
+    <div class="gold-line"></div>
+    <p>Two hearts. One beautiful journey.</p>
+  </div>
+</section>
 
-                <div class="divider"></div>
+<!-- SECTION 3: INVITATION -->
 
-                <div class="names">
-                    THULASI<br>
-                    <span class="amp">&</span><br>
-                    SURUTHY
-                </div>
+<section id="invitation">
+  <div class="card reveal">
+    <p class="eyebrow">You are cordially invited</p>
+    <div class="gold-line"></div>
 
-                <p id="greeting">
-                    Together with our families,<br>
-                    we joyfully invite you to celebrate<br>
-                    the beginning of our forever.
-                </p>
+    <h2>Our Engagement</h2>
 
-                <div class="divider"></div>
+    <div class="names">Thulasi & Suruthy</div>
 
-                <div class="details">
-                    <strong>SUNDAY</strong><br>
-                    17 JANUARY 2027<br>
-                    6:00 PM ONWARDS<br><br>
-                    <strong>VILLA CRYSTALS</strong>
-                </div>
+    <p>With the blessings of our families,</p>
+    <p>we joyfully invite you to share</p>
+    <p>our special occasion.</p>
 
-                <div class="ornament">❀ ✧ ❀</div>
-
-            </div>
-        </div>
-
-        <!-- Wooden doors -->
-
-        <div class="door left"></div>
-        <div class="door right"></div>
-
-        <!-- Floral decoration -->
-
-        <img
-            src="floral-toran.png"
-            class="floral-decoration"
-            alt=""
-        >
-
-        <!-- Opening button -->
-
-        <button class="open-button" id="openButton"
-                onclick="openInvitation()">
-            Open Our Invitation ✨
-        </button>
-
-        <!-- Scratch canvas -->
-
-        <canvas id="scratchCanvas"></canvas>
-
-        <div class="scratch-hint" id="scratchHint"
-             style="display:none">
-            ✨ Gently scratch to reveal ✨
-        </div>
-
+    <div class="scratch-wrap">
+      <div class="scratch-message">
+        <p class="eyebrow">Save the date</p>
+        <h3>17 January 2027</h3>
+        <p>Sunday · 6:00 PM onwards</p>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
     </div>
 
-    <div class="controls">
-        <button class="action" id="musicButton"
-                onclick="toggleMusic()">
-            ▶ Play Music
-        </button>
+    <p style="font-size:11px;color:#9a7843">
+      Gently scratch the golden surface to reveal the date.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 4: DATE -->
+
+<section id="celebration">
+  <div class="reveal">
+    <p class="eyebrow">The day we celebrate</p>
+    <div class="gold-line"></div>
+    <h2>Save the Date</h2>
+    <div class="event-date">17</div>
+    <h2>January 2027</h2>
+    <div class="gold-line"></div>
+    <p class="event-time">SUNDAY · 6:00 PM ONWARDS</p>
+  </div>
+</section>
+
+<!-- SECTION 5: COUNTDOWN -->
+
+<section id="countdown">
+  <div class="reveal">
+    <p class="eyebrow" style="color:#e5c47c">The celebration is approaching</p>
+    <h2 class="script">Counting the moments</h2>
+    <div class="timer">
+      <div><strong id="days">00</strong><span>DAYS</span></div>
+      <div><strong id="hours">00</strong><span>HOURS</span></div>
+      <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div><strong id="seconds">00</strong><span>SECONDS</span></div>
     </div>
+  </div>
+</section>
 
-    <audio id="music" loop preload="none">
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
+<!-- SECTION 6: VENUE -->
 
-    <div class="extra" id="extra">
+<section id="venue">
+  <div class="reveal">
+    <p class="eyebrow">Join us at</p>
+    <div class="venue-icon">✧</div>
+    <h2 class="script">The Venue</h2>
+    <div class="gold-line"></div>
+    <div class="venue-name">Villa Crystals</div>
+    <p>We look forward to celebrating with you.</p>
 
-        <div class="ornament">❀ ✧ ❀</div>
+    <a class="button"
+       href="https://www.google.com/maps/search/?api=1&query=Villa+Crystals+Sri+Lanka"
+       target="_blank" rel="noopener">
+       View Location ↗
+    </a>
+  </div>
+</section>
 
-        <h2>We Can't Wait to Celebrate With You!</h2>
+<!-- SECTION 7: RSVP -->
 
-        <p>
-            Your presence and blessings will make
-            our special day even more memorable.
-        </p>
+<section id="rsvp">
+  <div class="reveal">
+    <p class="eyebrow" style="color:#e5c47c">Your presence means everything</p>
+    <div class="gold-line"></div>
+    <h2>We await your presence</h2>
+    <p class="script">With love, Thulasi & Suruthy</p>
+    <p style="margin:25px 0">Kindly confirm your presence.</p>
 
-        <h2>Thulasi & Suruthy ❤️</h2>
+    <a class="button"
+       href="https://wa.me/94778632709?text=Congratulations%20Thulasi%20%26%20Suruthy!%20I%20will%20be%20happy%20to%20join%20your%20engagement."
+       target="_blank" rel="noopener">
+       Confirm via WhatsApp
+    </a>
+  </div>
+</section>
 
-        <a href="https://www.google.com/maps/search/?api=1&query=Villa+Crystals+Sri+Lanka"
-           target="_blank">
-            📍 View Location
-        </a>
-
-        <a id="rsvpButton" href="#" target="_blank">
-            💌 RSVP on WhatsApp
-        </a>
-
-        <div class="ornament">❀ ✧ ❀</div>
-
-    </div>
-
-    <div class="countdown" id="countdown"></div>
-
-</div>
+<footer>
+  MADE WITH LOVE · THULASI & SURUTHY · 2027
+</footer>
 
 <script>
 
-/* Personalised invitation */
+// Opening doors
+document.getElementById("enterButton").addEventListener("click", function() {
+  const opening = document.getElementById("opening");
 
-const params = new URLSearchParams(location.search);
-const guest = params.get("n");
+  opening.classList.add("opened");
+  this.style.display = "none";
 
-if (guest) {
-    document.getElementById("greeting").innerHTML =
-        "Dear " + escapeHTML(guest) +
-        ",<br>we joyfully invite you to celebrate<br>" +
-        "the beginning of our forever.";
-}
-
-function escapeHTML(text) {
-    return text.replace(/[&<>"']/g, c => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[c]);
-}
-
-/* Opening doors */
-
-function openInvitation() {
-
-    document.getElementById("entrance")
-        .classList.add("open");
-
-    document.getElementById("openButton").style.display = "none";
-
-    setTimeout(setupScratch, 3100);
-}
-
-/* Scratch effect */
-
-const canvas = document.getElementById("scratchCanvas");
-const ctx = canvas.getContext("2d");
-
-let scratching = false;
-let ready = false;
-let revealed = false;
-
-function setupScratch() {
-
-    const rect = canvas.getBoundingClientRect();
-    const ratio = window.devicePixelRatio || 1;
-
-    canvas.width = rect.width * ratio;
-    canvas.height = rect.height * ratio;
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const gradient = ctx.createLinearGradient(
-        0, 0, rect.width, rect.height
-    );
-
-    gradient.addColorStop(0, "#986329");
-    gradient.addColorStop(.5, "#efd18d");
-    gradient.addColorStop(1, "#95612b");
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, rect.width, rect.height);
-
-    ctx.strokeStyle = "#fff0c2";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(15, 15, rect.width - 30, rect.height - 30);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#fff4d4";
-    ctx.font = "30px Georgia";
-    ctx.fillText("❀ ✧ ❀", rect.width / 2, rect.height / 2 - 35);
-
-    ctx.font = "bold 19px Georgia";
-    ctx.fillText("SCRATCH TO REVEAL",
-        rect.width / 2, rect.height / 2 + 10);
-
-    ctx.font = "16px Georgia";
-    ctx.fillText("A Promise of Forever",
-        rect.width / 2, rect.height / 2 + 50);
-
-    canvas.style.display = "block";
-
-    document.getElementById("scratchHint").style.display = "block";
-
-    ready = true;
-}
-
-function erase(e) {
-
-    if (!scratching || revealed) return;
-
-    const rect = canvas.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    ctx.globalCompositeOperation = "destination-out";
-
-    ctx.beginPath();
-    ctx.arc(x, y, 28, 0, Math.PI * 2);
-    ctx.fill();
-}
-
-canvas.addEventListener("pointerdown", e => {
-
-    if (!ready || revealed) return;
-
-    scratching = true;
-    canvas.setPointerCapture(e.pointerId);
-    erase(e);
+  setTimeout(() => {
+    document.getElementById("welcome").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 2300);
 });
 
-canvas.addEventListener("pointermove", erase);
+// Background music
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
 
-canvas.addEventListener("pointerup", () => {
-    scratching = false;
-    checkScratch();
-});
-
-canvas.addEventListener("pointercancel", () => {
-    scratching = false;
-});
-
-function checkScratch() {
-
-    if (revealed) return;
-
-    const pixels = ctx.getImageData(
-        0, 0, canvas.width, canvas.height
-    ).data;
-
-    let transparent = 0;
-    let total = 0;
-
-    for (let i = 3; i < pixels.length; i += 4) {
-        total++;
-        if (pixels[i] < 100) transparent++;
-    }
-
-    if (transparent / total > 0.30) {
-
-        revealed = true;
-
-        canvas.style.transition = "opacity 1s";
-        canvas.style.opacity = "0";
-
-        document.getElementById("scratchHint").style.display = "none";
-
-        setTimeout(() => {
-            canvas.style.display = "none";
-            document.getElementById("extra").style.display = "block";
-            document.getElementById("extra").scrollIntoView({
-                behavior: "smooth",
-                block: "nearest"
-            });
-        }, 1000);
-    }
-}
-
-/* Music */
-
-function toggleMusic() {
-
-    const music = document.getElementById("music");
-    const button = document.getElementById("musicButton");
-
+musicButton.addEventListener("click", async () => {
+  try {
     if (music.paused) {
-
-        music.play().then(() => {
-            button.textContent = "❚❚ Pause Music";
-        }).catch(() => {
-            alert("Please check that music.mp3 is uploaded correctly.");
-        });
-
+      await music.play();
+      musicButton.textContent = "♫ Pause Music";
     } else {
-
-        music.pause();
-        button.textContent = "▶ Play Music";
-
+      music.pause();
+      musicButton.textContent = "♫ Play Music";
     }
-}
+  } catch (error) {
+    alert("Please tap Play Music again to start the music.");
+  }
+});
 
-/* WhatsApp RSVP */
+music.addEventListener("ended", () => {
+  musicButton.textContent = "♫ Play Music";
+});
 
-let message = guest
-    ? "Hello! Thank you for inviting me to your engagement ceremony. Looking forward to celebrating with you."
-    : "Hello! We would love to attend your engagement ceremony.";
+// Reveal sections on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
 
-document.getElementById("rsvpButton").href =
-    "https://wa.me/94778632709?text=" +
-    encodeURIComponent(message);
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
 
-/* Countdown */
-
-const eventDate = new Date("2027-01-17T18:00:00+05:30");
+// Countdown
+const eventDate = new Date("2027-01-17T18:00:00+05:30").getTime();
 
 function updateCountdown() {
+  const now = Date.now();
+  const difference = eventDate - now;
 
-    const distance = eventDate - new Date();
+  if (difference <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+    return;
+  }
 
-    if (distance <= 0) {
-        document.getElementById("countdown").textContent =
-            "Our special day is here! ❤️";
-        return;
-    }
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
-
-    const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-    );
-
-    document.getElementById("countdown").textContent =
-        days + " days " + hours +
-        " hours until our special day ❤️";
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
 }
 
 updateCountdown();
-setInterval(updateCountdown, 60000);
+setInterval(updateCountdown, 1000);
+
+// Scratch-to-reveal effect
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let scratching = false;
+let lastPoint = null;
+
+function setupScratch() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+  gradient.addColorStop(0, "#d7b66d");
+  gradient.addColorStop(0.5, "#f5df9d");
+  gradient.addColorStop(1, "#b58b45");
+
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  ctx.fillStyle = "#765324";
+  ctx.font = "bold 17px Georgia";
+  ctx.textAlign = "center";
+  ctx.fillText("✧  SCRATCH HERE  ✧", rect.width / 2, rect.height / 2);
+
+  ctx.font = "12px Arial";
+  ctx.fillText("Reveal our special day", rect.width / 2, rect.height / 2 + 24);
+}
+
+function scratchAt(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineWidth = 34;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+
+  if (lastPoint) {
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+  } else {
+    ctx.moveTo(x, y);
+  }
+
+  ctx.lineTo(x, y);
+  ctx.stroke();
+
+  lastPoint = { x, y };
+}
+
+canvas.addEventListener("pointerdown", event => {
+  scratching = true;
+  lastPoint = null;
+  canvas.setPointerCapture(event.pointerId);
+  scratchAt(event);
+});
+
+canvas.addEventListener("pointermove", event => {
+  if (!scratching) return;
+  scratchAt(event);
+});
+
+function stopScratch() {
+  scratching = false;
+  lastPoint = null;
+}
+
+canvas.addEventListener("pointerup", stopScratch);
+canvas.addEventListener("pointercancel", stopScratch);
+canvas.addEventListener("lostpointercapture", stopScratch);
+
+setupScratch();
+
+window.addEventListener("resize", setupScratch);
 
 </script>
 
 </body>
-  </html>
+</html>
